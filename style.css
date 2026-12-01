@@ -1,0 +1,413 @@
+/* ===================================
+   CHRISTMAS 2027 PREMIUM WEBSITE
+=================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+
+  background: radial-gradient(circle at 50% 15%, #173e59, #071526 55%, #020811);
+
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* FIREWORKS */
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* SNOW */
+
+#snow-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.snowflake {
+  position: absolute;
+  top: -30px;
+  color: white;
+  text-shadow: 0 0 8px white;
+  animation: snowfall linear forwards;
+}
+
+/* MAIN CONTENT */
+
+.container {
+  min-height: 100vh;
+
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 120px 15px 35px;
+
+  animation: appear 2s ease;
+}
+
+/* CHRISTMAS LIGHTS */
+
+.lights {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  width: 100%;
+
+  font-size: 24px;
+  letter-spacing: 8px;
+
+  z-index: 6;
+
+  animation: lightGlow 2s infinite alternate;
+}
+
+/* SANTA */
+
+.santa {
+  position: fixed;
+  top: 3%;
+  left: -220px;
+
+  font-size: 30px;
+  white-space: nowrap;
+
+  pointer-events: none;
+  z-index: 1;
+
+  animation: santaFly 18s linear infinite;
+}
+
+/* WELCOME */
+
+.welcome {
+  color: #ffd700;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 4px;
+
+  margin-bottom: 22px;
+
+  text-shadow: 0 0 15px gold;
+}
+
+/* TITLE */
+
+h1 {
+  color: #fff2c4;
+  font-size: clamp(34px, 9vw, 65px);
+
+  text-shadow:
+    0 0 10px gold,
+    0 0 25px orange;
+
+  animation: titleGlow 2s infinite alternate;
+}
+
+/* TREE */
+
+.tree {
+  font-size: clamp(100px, 30vw, 145px);
+  margin: 25px 0;
+
+  filter: drop-shadow(0 0 20px gold);
+
+  animation:
+    treeBounce 3s infinite ease-in-out,
+    treeGlow 2s infinite alternate;
+}
+
+/* NEW YEAR */
+
+h2 {
+  color: #ffd700;
+  font-size: clamp(23px, 6vw, 38px);
+
+  margin: 15px 0;
+
+  text-shadow: 0 0 15px orange;
+}
+
+/* COUNTDOWN */
+
+.countdown-section {
+  margin-top: 30px;
+  width: 100%;
+}
+
+.countdown-section h3 {
+  color: #ffd700;
+  font-size: 16px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.time-box {
+  background: rgba(255, 215, 0, 0.09);
+
+  border: 1px solid #ffd700;
+  border-radius: 14px;
+
+  padding: 16px 9px;
+  min-width: 70px;
+
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.25);
+}
+
+.time-box span {
+  display: block;
+  color: #ffd700;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.time-box small {
+  display: block;
+  color: white;
+  font-size: 10px;
+  margin-top: 7px;
+  letter-spacing: 1px;
+}
+
+/* DESCRIPTION */
+
+.description {
+  color: #dce9f5;
+  font-size: 17px;
+  line-height: 1.8;
+
+  max-width: 450px;
+  margin-top: 30px;
+}
+
+/* MUSIC PLAYER */
+
+.music-player {
+  width: 90%;
+  max-width: 400px;
+
+  margin: 30px auto;
+  padding: 22px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  border: 1px solid gold;
+  border-radius: 20px;
+
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.music-player h3 {
+  color: gold;
+  margin-bottom: 20px;
+}
+
+.music-player audio {
+  width: 100%;
+  height: 45px;
+}
+
+.music-player p {
+  color: white;
+  margin-top: 12px;
+}
+
+/* BUTTON */
+
+.celebrate-button {
+  background: linear-gradient(45deg, #d69b00, #fff0a0, #d69b00);
+
+  color: #18202a;
+  border: none;
+  border-radius: 40px;
+
+  padding: 17px 28px;
+  margin-top: 20px;
+
+  font-size: 14px;
+  font-weight: bold;
+
+  box-shadow: 0 0 20px gold;
+  cursor: pointer;
+
+  animation: buttonPulse 2s infinite;
+}
+
+button:active {
+  transform: scale(0.94);
+}
+
+/* MESSAGE */
+
+#message {
+  color: #ffd700;
+  font-size: 20px;
+  line-height: 1.5;
+  margin-top: 20px;
+}
+
+/* FOOTER */
+
+footer {
+  color: #b7c5d5;
+  font-size: 13px;
+  line-height: 2;
+  margin-top: 45px;
+}
+
+/* ANIMATIONS */
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes santaFly {
+  0% {
+    left: -220px;
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(15px);
+  }
+
+  100% {
+    left: 110%;
+    transform: translateY(0);
+  }
+}
+
+@keyframes treeBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes treeGlow {
+  from {
+    filter: drop-shadow(0 0 10px gold);
+  }
+
+  to {
+    filter: drop-shadow(0 0 25px gold) drop-shadow(0 0 35px green);
+  }
+}
+
+@keyframes titleGlow {
+  from {
+    text-shadow: 0 0 10px gold;
+  }
+
+  to {
+    text-shadow:
+      0 0 20px gold,
+      0 0 40px orange;
+  }
+}
+
+@keyframes lightGlow {
+  from {
+    opacity: 0.6;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes buttonPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 10px gold;
+  }
+
+  50% {
+    box-shadow: 0 0 30px orange;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .container {
+    padding: 110px 14px 30px;
+  }
+
+  .welcome {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .description {
+    font-size: 16px;
+  }
+
+  .time-box {
+    min-width: 65px;
+    padding: 13px 8px;
+  }
+
+  .time-box span {
+    font-size: 25px;
+  }
+
+  .santa {
+    font-size: 28px;
+  }
+}

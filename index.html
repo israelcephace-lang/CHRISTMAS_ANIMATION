@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="theme-color" content="#061426" />
+
+    <title>Christmas & New Year 2027</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- FIREWORKS -->
+    <canvas id="fireworks"></canvas>
+
+    <!-- SNOW -->
+    <div id="snow-container"></div>
+
+    <!-- SANTA -->
+    <div class="santa">🎅 🛷 🦌</div>
+
+    <!-- CHRISTMAS LIGHTS -->
+    <div class="lights">✨ 🎄 ✨ 🎄 ✨</div>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+      <p class="welcome">WELCOME TO OUR SPECIAL CELEBRATION</p>
+
+      <h1>Merry Christmas</h1>
+
+      <div class="tree">🎄</div>
+
+      <h2>Happy New Year 2027!</h2>
+
+      <!-- COUNTDOWN -->
+      <section class="countdown-section">
+        <h3>COUNTDOWN TO 2027</h3>
+
+        <div class="countdown">
+          <div class="time-box">
+            <span id="days">00</span>
+            <small>DAYS</small>
+          </div>
+
+          <div class="time-box">
+            <span id="hours">00</span>
+            <small>HOURS</small>
+          </div>
+
+          <div class="time-box">
+            <span id="minutes">00</span>
+            <small>MINUTES</small>
+          </div>
+
+          <div class="time-box">
+            <span id="seconds">00</span>
+            <small>SECONDS</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- MESSAGE -->
+      <p class="description">
+        May your life be filled with love, happiness, peace and success. Wishing
+        you a wonderful Christmas and a prosperous New Year!
+      </p>
+
+      <!-- MUSIC PLAYER -->
+      <section class="music-player">
+        <h3>🎵 CHRISTMAS MUSIC 🎵</h3>
+
+        <p>Enjoy your favourite Christmas music ❤️</p>
+
+        <audio id="christmasMusic" controls loop preload="metadata" playsinline>
+          <source src="./christmas-music.mp3" type="audio/mpeg" />
+
+          Your browser does not support audio.
+        </audio>
+
+        <br />
+
+        <button type="button" onclick="playMusic()">▶ PLAY MUSIC</button>
+
+        <button type="button" onclick="pauseMusic()">⏸ PAUSE MUSIC</button>
+
+        <p id="musicStatus">Music is ready. Press PLAY.</p>
+      </section>
+
+      <!-- CELEBRATE BUTTON -->
+      <button class="celebrate-button" onclick="celebrate()">
+        CELEBRATE WITH US 🎉
+      </button>
+
+      <h3 id="message"></h3>
+
+      <!-- FOOTER -->
+      <footer>
+        <p>Made with ❤️ for Christmas 2026</p>
+
+        <p>Welcome 2027 🎆</p>
+      </footer>
+    </main>
+
+    <!-- MUSIC FUNCTIONS -->
+    <script>
+      const music = document.getElementById("christmasMusic");
+
+      const musicStatus = document.getElementById("musicStatus");
+
+      music.volume = 0.5;
+
+      function playMusic() {
+        music
+          .play()
+          .then(function () {
+            musicStatus.textContent = "Christmas music is playing 🎵";
+          })
+          .catch(function (error) {
+            musicStatus.textContent = "Music failed. Check your MP3 file.";
+          });
+      }
+
+      function pauseMusic() {
+        music.pause();
+
+        musicStatus.textContent = "Music paused.";
+      }
+
+      music.addEventListener("ended", function () {
+        musicStatus.textContent = "Music finished.";
+      });
+
+      music.addEventListener("error", function () {
+        musicStatus.textContent =
+          "Music file not found. Check the MP3 filename.";
+      });
+
+      music.addEventListener("canplay", function () {
+        musicStatus.textContent = "Music loaded successfully. Press PLAY.";
+      });
+    </script>
+
+    <!-- MAIN ANIMATION SCRIPT -->
+    <script src="script.js"></script>
+  </body>
+</html>
